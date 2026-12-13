@@ -226,277 +226,218 @@ window.LUMEN_DATA = {
   ],
   facts: [
     {
-      kind: "stat",
       tag: "Planet",
-      stat: "2040",
-      title: "The ozone layer is on the mend",
-      body: "Over most of the world, the ozone layer is on track to return to 1980 levels around 2040. Antarctica is healing more slowly, toward the mid-2060s. The Montreal Protocol — countries acting together — did this.",
-      source: "WMO / UNEP"
+      date: "Dec 2, 2026",
+      title: "A garden opened over the freeway for the lions",
+      body: "California opened the Wallis Annenberg Wildlife Crossing, a planted bridge over 10 lanes of Highway 101 near Los Angeles. It is described as the world’s largest wildlife crossing, so mountain lions and other animals can reach habitat the freeway had cut apart. Coyotes were already exploring it before opening day.",
+      source: "Governor of California",
+      sourceUrl: "https://www.gov.ca.gov/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/",
+      image: "images/news-crossing.jpg",
+      alt: "Illustration of a mountain lion walking a flower-covered bridge above a freeway."
     },
     {
-      kind: "story",
       tag: "Planet",
-      title: "India's wild tigers have more than doubled",
-      body: "India's tiger census counted 1,411 wild tigers in 2006 and 3,167 in 2022. Habitat protection and partnerships with nearby villages made room for a comeback.",
-      source: "India tiger census / NTCA"
+      date: "Dec 12, 2026",
+      title: "England’s rivers are fuller of native fish",
+      body: "A Queen Mary University of London study of more than 25,000 surveys found native freshwater fish increased in England’s rivers from 2000 to 2023, and invasive species declined as a group. Salmon and eels are still falling. Taken together, the water is livelier than the usual story allows.",
+      source: "Journal of Applied Ecology",
+      sourceUrl: "https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/1365-2664.70674",
+      image: "images/news-river.jpg",
+      alt: "Illustration of a clear river with fish in the shallows and wildflowers on the bank."
     },
     {
-      kind: "stat",
+      tag: "Planet",
+      date: "Dec 10, 2026",
+      title: "Rangers brought an elephant calf back to her mother",
+      body: "At Thailand’s Phu Wua Wildlife Sanctuary, a herd would not leave a cassava field. At dawn, rangers found a calf in a rocky crevice about 1.2 meters deep, freed her in about half an hour, and brought her back to the mother who had been calling.",
+      source: "Good News Network",
+      sourceUrl: "https://www.goodnewsnetwork.org/rangers-rescue-elephant-calf-from-elephant-calf-sized-crevice-reuniting-it-with-mom/",
+      image: "images/news-elephant.jpg",
+      alt: "Illustration of an elephant calf touching trunks with an adult at the edge of a forest."
+    },
+    {
       tag: "People",
-      stat: "Halved",
-      title: "Far more children survive childhood",
-      body: "The global under-five mortality rate has fallen by more than half since 1990. Vaccines, clean water, food, and basic care rewrote the odds for millions of families.",
-      source: "UN IGME / UNICEF"
+      date: "Dec 11, 2026",
+      title: "One post set two kidney transplants in motion",
+      body: "Florida teacher Kathy DeBellis asked for help. A coworker she barely knew, Caley Forbes, got tested. Through Tampa General’s paired exchange, Forbes’s gift starts a chain: one kidney toward South Carolina, and one from Chicago for DeBellis. Surgery is set for December 14.",
+      source: "Good News Network",
+      sourceUrl: "https://www.goodnewsnetwork.org/facebook-post-kidney-transplants-pinellas-teachers/",
+      image: "images/news-gift.jpg",
+      alt: "Illustration of two people walking away into warm morning light."
     },
     {
-      kind: "story",
-      tag: "Wonder",
-      title: "Kindness lands harder than you think",
-      body: "Experiments by Amit Kumar and Nicholas Epley find that people underestimate how much a kind act or a sincere compliment brightens someone else. The lift is larger than the giver predicts.",
-      source: "Research by Kumar & Epley"
-    },
-    {
-      kind: "stat",
-      tag: "Health",
-      stat: "Millions",
-      title: "Vaccines keep millions of people alive",
-      body: "Routine immunization prevents millions of deaths every year, from measles, tetanus, whooping cough, flu, and more. A quiet needle is one of the great public works of modern life.",
-      source: "World Health Organization"
-    },
-    {
-      kind: "story",
-      tag: "Planet",
-      title: "Giant pandas stepped back from the brink",
-      body: "In 2016 the IUCN moved the giant panda from Endangered to Vulnerable after decades of habitat recovery. They are still vulnerable. They are also proof that protection works.",
-      source: "IUCN"
-    },
-    {
-      kind: "stat",
-      tag: "Energy",
-      stat: "Won",
-      title: "Solar won on price",
-      body: "New solar electricity is now among the least expensive power humans can build, across most of the world. The sunny option became the practical one.",
-      source: "IRENA"
-    },
-    {
-      kind: "story",
-      tag: "Planet",
-      title: "Bald eagles made it back",
-      body: "In 1963 only a few hundred nesting pairs remained in the lower 48 states. Protections and the ban on DDT brought them home. The bald eagle left the U.S. endangered species list in 2007.",
-      source: "U.S. Fish & Wildlife Service"
-    },
-    {
-      kind: "stat",
-      tag: "Health",
-      stat: "Safer",
-      title: "Childbirth is safer than it was",
-      body: "The global maternal mortality ratio fell by about a third between 2000 and 2020. Progress is uneven, and it is unfinished. The gain over those two decades is real.",
-      source: "World Health Organization"
-    },
-    {
-      kind: "story",
-      tag: "Planet",
-      title: "The Iberian lynx came back",
-      body: "Fewer than 100 Iberian lynx remained in 2002. By 2024, censuses counted more than 2,000. Breeding programs and restored habitat pulled a wild cat back from the edge.",
-      source: "Spain & Portugal lynx census"
-    },
-    {
-      kind: "stat",
-      tag: "World",
-      stat: "90%+",
-      title: "Most of the world can switch on a light",
-      body: "Global access to electricity has climbed past 90 percent. Hundreds of millions of homes gained light, refrigeration, and time to study after dark.",
-      source: "World Bank"
-    },
-    {
-      kind: "story",
-      tag: "Planet",
-      title: "Humpback whales returned in force",
-      body: "Industrial whaling nearly emptied the oceans of humpbacks. Under protection, several populations have rebounded, and some have left endangered lists. The songs got crowded again.",
-      source: "NOAA"
-    },
-    {
-      kind: "stat",
-      tag: "Health",
-      stat: "99%",
-      title: "Wild polio has nearly disappeared",
-      body: "Since the global eradication effort began in 1988, wild poliovirus cases have fallen by more than 99 percent. The last strongholds are down to two countries.",
-      source: "Global Polio Eradication Initiative"
-    },
-    {
-      kind: "story",
-      tag: "Body",
-      title: "A short walk can turn the hour",
-      body: "Study after study finds the same gentle result: a brief walk can lift mood and take the edge off stress the same day. You do not need a perfect workout to feel the turn.",
-      source: "Exercise and mood research"
-    },
-    {
-      kind: "stat",
-      tag: "Health",
-      stat: "Fallen",
-      title: "AIDS deaths are far below their peak",
-      body: "Annual AIDS-related deaths have dropped by more than half since the mid-2000s, as treatment reached more people. Medicine and persistence changed the shape of the epidemic.",
-      source: "UNAIDS"
-    },
-    {
-      kind: "story",
       tag: "People",
-      title: "Warm relationships keep people well",
-      body: "The Harvard Study of Adult Development has followed lives for more than 80 years. Its clearest finding: warm relationships are among the strongest predictors of health and happiness.",
-      source: "Harvard Study of Adult Development"
+      date: "Dec 7, 2026",
+      title: "Neighbors paved the road to the school bus",
+      body: "On Sutton Drive in Travis County, Texas, the broken road kept Danielle Tyler, who uses a power wheelchair, from meeting her children at the bus. Neighbors Lee Burns and his wife paid about $20,000 to pave it. The county says a lasting repair is still coming.",
+      source: "Good News Network",
+      sourceUrl: "https://www.goodnewsnetwork.org/neighbors-pave-road-wheelchair-mom/",
+      image: "images/news-road.jpg",
+      alt: "Illustration of a newly paved street with a school bus in the morning distance."
     },
     {
-      kind: "stat",
-      tag: "World",
-      stat: "2×",
-      title: "We live much longer than in 1900",
-      body: "Global life expectancy is about twice what it was in 1900. Cleaner water, vaccines, food, and medicine added decades to ordinary lives.",
-      source: "Our World in Data"
-    },
-    {
-      kind: "story",
-      tag: "Planet",
-      title: "Trees are returning in many countries",
-      body: "Across much of Europe and East Asia, and in parts of North America, forest area has been expanding. Better yields on existing farms, plus replanting, gave trees room to come back.",
-      source: "FAO"
-    },
-    {
-      kind: "stat",
-      tag: "Health",
-      stat: "1980",
-      title: "Humanity erased a disease",
-      body: "In 1980 the World Health Organization declared smallpox eradicated. It remains the only human disease we have ever fully ended. Vaccines did that.",
-      source: "World Health Organization"
-    },
-    {
-      kind: "story",
       tag: "People",
-      title: "Girls took their seats in school",
-      body: "Worldwide, the gap between girls and boys in primary school has nearly closed. Classrooms that once left daughters out now teach them to read.",
-      source: "UNESCO"
+      date: "Dec 8, 2026",
+      title: "Thirty rigs showed up to harvest a neighbor’s barley",
+      body: "Queensland firefighter and farmer Phil Down was badly burned fighting a crop fire. While he recovered, more than 30 neighbors arrived with headers and trucks and brought in his barley in a few hours. His daughter said he had always taught them that good given away comes back.",
+      source: "Good News Network",
+      sourceUrl: "https://www.goodnewsnetwork.org/local-farmers-volunteer-to-harvest-firefighters-barley-after-he-was-injured-battling-crop-fires/",
+      image: "images/news-barley.jpg",
+      alt: "Illustration of several harvesters working together in a golden barley field."
     },
     {
-      kind: "story",
-      tag: "Mind",
-      title: "Written gratitude lifts people",
-      body: "In classic studies, people who regularly noted what they were thankful for reported greater well-being than people who listed hassles. Small, written, and repeated.",
-      source: "Emmons & McCullough"
+      tag: "People",
+      date: "Dec 9, 2026",
+      title: "A teenager’s eggs are buying school supplies",
+      body: "Masimba Nathan Masenda, 14, of Fort Worth, started with chickens for the house and ended up selling eggs at church. The money buys school supplies for students in Zimbabwe, where his family has roots. He has also gone there to teach math.",
+      source: "Good News Network",
+      sourceUrl: "https://www.goodnewsnetwork.org/teen-turns-chicken-coop-into-support-for-students-in-zimbabwe/",
+      image: "images/news-eggs.jpg",
+      alt: "Illustration of a sunny chicken coop, a basket of eggs, and a stack of school notebooks."
     },
     {
-      kind: "story",
-      tag: "Planet",
-      title: "California condors fly again",
-      body: "In 1982, 22 California condors were left. Captive breeding and a careful return to the wild brought the number into the hundreds. The largest bird in North America got another chapter.",
-      source: "U.S. Fish & Wildlife Service"
-    },
-    {
-      kind: "story",
-      tag: "Mind",
-      title: "Mindfulness has measured benefits",
-      body: "A review in JAMA Internal Medicine found that structured mindfulness programs can modestly ease anxiety, depression, and pain. Not magic. A real, repeatable help.",
-      source: "Goyal et al., JAMA Internal Medicine, 2014"
-    },
-    {
-      kind: "story",
-      tag: "Planet",
-      title: "Sea otters bring the kelp forests back",
-      body: "Where sea otters return, they eat the urchins that mow down kelp. The underwater forests often recover, sheltering fish and holding carbon. One species can restart a whole neighborhood.",
-      source: "Ecological research, including James Estes"
+      tag: "People",
+      date: "Dec 6, 2026",
+      title: "A delivery driver sang, and the street sang back",
+      body: "In Canton, Georgia, the Dunn family left snacks and a sign inviting drivers to sing for the doorbell camera. Jackson did. Neighbors raised more than $4,000 to thank him, and he found out in their living room while watching himself on the local news.",
+      source: "Good News Network",
+      sourceUrl: "https://www.goodnewsnetwork.org/amazon-driver-who-sang-christmas-greeting-to-camera-gets-huge-surprise/",
+      image: "images/news-porch.jpg",
+      alt: "Illustration of a front porch strung with warm lights and a small gift by the door."
     }
   ],
   moves: [
     {
-      name: "Sunrise salute",
-      minutes: "8 min",
-      energy: "Bright and easy",
-      why: "A standing flow that wakes the spine, opens the chest, and tells your nervous system the day has started on your terms.",
+      name: "Mountain pose",
+      sanskrit: "Tadasana",
+      minutes: "6 min",
+      energy: "Steady",
+      image: "images/pose-mountain.jpg",
+      alt: "A person standing tall in Mountain Pose, feet together and arms relaxed.",
+      why: "It looks like standing still. It is a full-body wake-up: legs on, core quietly braced, collarbones wide.",
+      benefits: "Mountain pose builds awareness of how you stand. Yoga Journal notes that it engages the legs and core and sharpens alignment, and that posture feeds breath and mood long after you leave the mat.",
+      source: "Yoga Journal — yoga for beginners",
+      sourceUrl: "https://www.yogajournal.com/practice/beginners/yoga-for-beginners",
       steps: [
-        "Stand tall, feet about hip-width. Inhale and sweep your arms overhead. Look up softly.",
-        "Exhale and fold forward. Bend your knees as much as you need. Let your head hang.",
-        "Inhale halfway up, hands on your shins, chest open.",
-        "Exhale and fold again.",
-        "Bend your knees, sink into an easy squat, and press the floor away to stand.",
-        "Roll your shoulders back. That is one round. Take six unhurried rounds."
+        "Stand with your big toes touching, or hip-width if that feels steadier. Heels can be slightly apart.",
+        "Press the feet down. Lift the kneecaps gently. Let the tailbone be heavy and the crown tall.",
+        "Soften the shoulders and turn the palms a little forward.",
+        "Breathe here for eight slow breaths. Notice one habit, like locked knees, and ease it.",
+        "This is home base. Return to it between the other shapes."
       ]
     },
     {
-      name: "Power walk",
-      minutes: "12 min",
-      energy: "Fresh air",
-      why: "Intervals of easy and brisk walking raise your heartbeat without turning the day into a test. Mood often follows the feet.",
+      name: "Cat and cow",
+      sanskrit: "Marjaryasana and Bitilasana",
+      minutes: "6 min",
+      energy: "Loose",
+      image: "images/pose-cat.jpg",
+      alt: "A person on hands and knees with the spine rounded in Cat Pose.",
+      why: "The spine gets a slow wave. Breath leads, and stiffness has somewhere to go.",
+      benefits: "These two shapes warm the back and connect you to the rhythm of breathing. Yoga Journal describes them as a way to mobilize joints, ease stiffness, and let tension drain out of the spine.",
+      source: "Yoga Journal — poses for every age",
+      sourceUrl: "https://www.yogajournal.com/poses/poses-by-level/beginners-poses/10-simple-yoga-poses-that-help-everyone-at-any-age",
       steps: [
-        "Walk at a pace where you could talk. Two minutes.",
-        "Pick it up for one minute: a longer stride, arms swinging, still able to speak a sentence.",
-        "Ease off for one minute.",
-        "Repeat the brisk minute and the easy minute four times.",
-        "Finish with two easy minutes. Notice one beautiful thing you can see."
+        "Come to hands and knees. Wrists under shoulders, knees under hips. Pad the knees if the floor is hard.",
+        "Cow: inhale, soften the belly, lift the chest and the sitting bones, and look forward.",
+        "Cat: exhale, round the spine, and let the head hang without jamming the chin.",
+        "Move with the breath for eight rounds. Smaller range still counts.",
+        "Sit back on the heels when you are done and take one still breath."
       ]
     },
     {
-      name: "Strength sparks",
-      minutes: "10 min",
-      energy: "Strong",
-      why: "A few rounds of squats, pushes, and bridges remind your body it is capable. Strength is a mood.",
+      name: "Cow pose",
+      sanskrit: "Bitilasana",
+      minutes: "5 min",
+      energy: "Open",
+      image: "images/pose-open-back.jpg",
+      alt: "A person on hands and knees with the chest open and the belly soft in Cow Pose.",
+      why: "A gentle arch that wakes the front of the body without forcing a deep backbend.",
+      benefits: "Cow pose is an easy way to warm the spine and ease stiffness through the back. Yoga Journal pairs it with cat pose and treats it as a beginner-friendly mobility shape.",
+      source: "Yoga Journal — yoga for beginners",
+      sourceUrl: "https://www.yogajournal.com/practice/beginners/yoga-for-beginners",
       steps: [
-        "Squats: eight slow sits, as if a chair is behind you. Knees track over your toes.",
-        "Wall or counter push-ups: eight. Keep your body in one line and bring your chest toward your hands.",
-        "Glute bridges: lie on your back, feet flat, and lift your hips eight times. Pause at the top.",
-        "Plank: on your forearms, knees down or up, for twenty seconds. Breathe. Do not hold your breath.",
-        "Rest for half a minute. Do three rounds. Fewer reps still count."
+        "From hands and knees, stack wrists under shoulders and knees under hips.",
+        "Inhale and let the belly drop. Broaden the collarbones. Gaze forward, not up at the ceiling.",
+        "Hold for a breath, then return to a flat back. Repeat six times.",
+        "If the low back complains, make the arch smaller or skip the shape.",
+        "Finish with three rounds of cat and cow if you want the full wave."
       ]
     },
     {
-      name: "Dance charge",
-      minutes: "8 min",
-      energy: "Full voltage",
-      why: "Rhythm is the fastest legal way to change a room, including the one inside your chest. No choreography. Just motion.",
+      name: "Tree pose",
+      sanskrit: "Vrksasana",
+      minutes: "6 min",
+      energy: "Focused",
+      image: "images/pose-tree.jpg",
+      alt: "A person balancing on one leg in Tree Pose, foot on the inner calf and hands at the heart.",
+      why: "Balance asks for such clean attention that worry gets less room.",
+      benefits: "Tree pose trains balance, focus, and the way the core coordinates the legs. Yoga Journal notes that one-sided balance also shows you small differences between left and right before they grow.",
+      source: "Yoga Journal — poses by benefit",
+      sourceUrl: "https://www.yogajournal.com/poses/yoga-by-benefit",
       steps: [
-        "Put on two or three songs that make you want to move.",
-        "Start with your hands and shoulders only.",
-        "Add your feet. The only rule is that you keep going until the songs end.",
-        "If a move feels sharp, make it smaller. Joy does not require a big range.",
-        "When the music stops, stand still for three breaths and feel your heartbeat. That is the charge."
+        "Stand in mountain pose beside a wall or a chair. The hand can hover near it.",
+        "Shift onto the left foot. Place the right foot on the inner calf or inner thigh, never on the knee.",
+        "Bring the palms together at the chest, or reach them overhead if you feel steady.",
+        "Look at one still point. Stay for five breaths. Switch sides.",
+        "Wobbling is the practice. Step down before you topple."
       ]
     },
     {
-      name: "Steady balance",
-      minutes: "8 min",
-      energy: "Quiet power",
-      why: "Balance work asks for focus so clean it crowds worry out. You leave taller than you arrived.",
+      name: "Child’s pose",
+      sanskrit: "Balasana",
+      minutes: "5 min",
+      energy: "Rest",
+      image: "images/pose-rest.jpg",
+      alt: "A person folded forward in Child’s Pose, arms reaching and forehead down.",
+      why: "A place to land. The back widens, the hips soften, and the day gets quieter.",
+      benefits: "Child’s pose stretches the lower back and hips and is the shape Yoga Journal suggests returning to whenever a practice needs a rest. Stay for seconds or for minutes.",
+      source: "Yoga Journal — yoga for beginners",
+      sourceUrl: "https://www.yogajournal.com/practice/beginners/yoga-for-beginners",
       steps: [
-        "Stand near a wall or a chair. Balance on your right leg for twenty seconds, knee soft. Switch sides.",
-        "On hands and knees, reach the opposite arm and leg long. Six each side. Move slowly.",
-        "Hold a counter and rise onto your toes twelve times, lowering with control.",
-        "Draw six slow circles with your hips in each direction.",
-        "Shake out your arms and take one proud breath."
+        "Kneel, then sit toward your heels. A folded blanket between hips and heels is welcome.",
+        "Widen the knees and let the big toes touch, or keep the knees together if that feels better.",
+        "Walk the hands forward and rest the forehead down. A book under the forehead counts.",
+        "Breathe into the back of the ribs for one to three minutes.",
+        "Walk the hands in and rise slowly."
       ]
     },
     {
-      name: "Step pulse",
-      minutes: "10 min",
-      energy: "Upward",
-      why: "Stairs are a gym that already lives in the building. Short bursts wake the legs and the lungs.",
+      name: "Bridge pose",
+      sanskrit: "Setu Bandha Sarvangasana",
+      minutes: "6 min",
+      energy: "Bright",
+      image: "images/pose-bridge.jpg",
+      alt: "A person lying on their back with hips lifted in Bridge Pose.",
+      why: "The chest opens and the legs do honest work. You can make it sleepy or sparkling.",
+      benefits: "Yoga Journal describes bridge as a shape you can use to energize, refresh, or restore, depending on how long and how high you stay. Keep the neck easy and the breath moving.",
+      source: "Yoga Journal — poses by benefit",
+      sourceUrl: "https://www.yogajournal.com/poses/yoga-by-benefit",
       steps: [
-        "Find a stair, a curb, or a sturdy low step. A rail is welcome.",
-        "Step up with the right foot, then the left. Step down. That is one.",
-        "Do ten leading with the right, then ten leading with the left.",
-        "March in place for thirty seconds.",
-        "Repeat the whole set three times. Breathe out as you step up."
+        "Lie on your back, knees bent, feet flat and about hip-width. Arms rest by your sides.",
+        "Press the feet and lift the hips just enough to feel the front of the body long.",
+        "Keep the chin slightly tucked. Do not turn the head.",
+        "Hold for three breaths, lower slowly, and repeat four times.",
+        "Hug the knees in afterward and rock a little."
       ]
     },
     {
-      name: "Joint joy",
-      minutes: "8 min",
-      energy: "Loose and alive",
-      why: "Gentle circles oil the hinges of the body. You feel younger in the places you usually ignore.",
+      name: "Easy seat",
+      sanskrit: "Sukhasana",
+      minutes: "6 min",
+      energy: "Quiet",
+      image: "images/pose-seat.jpg",
+      alt: "A person seated cross-legged with a tall spine and hands resting on the knees.",
+      why: "A simple seat that makes the next breath more likely. Height under the hips changes everything.",
+      benefits: "Easy seat is a foundational sitting pose for posture and breath. Yoga Journal groups it with mountain pose as a way to notice how you hold yourself, on the mat and in the rest of the day.",
+      source: "Yoga Journal — basic poses",
+      sourceUrl: "https://www.yogajournal.com/poses/poses-by-level/beginners-poses/10-simple-yoga-poses-that-help-everyone-at-any-age",
       steps: [
-        "Sit or stand tall.",
-        "Nod yes slowly five times. Turn your head no five times. Keep the range easy.",
-        "Circle your shoulders backward eight times.",
-        "Circle each wrist eight times in each direction.",
-        "Shift your weight side to side and let one hip relax, eight times.",
-        "Circle each ankle eight times. Hold a counter if you are standing.",
-        "Finish with ten easy squats and one full reach toward the sky."
+        "Sit on a cushion or a folded blanket so the hips are a little higher than the knees.",
+        "Cross the legs in a way that does not hurt the knees. A chair is a full version of this pose.",
+        "Grow tall through the crown. Soften the jaw. Rest the hands on the thighs.",
+        "Breathe in for four and out for six, eight times.",
+        "Switch the cross of the legs halfway through."
       ]
     }
   ],
@@ -588,9 +529,19 @@ window.LUMEN_DATA = {
   foods: [
     {
       name: "Citrus walnut bowl",
+      image: "images/citrus-walnut-bowl.jpg",
+      alt: "A bowl of yogurt topped with orange slices, walnuts, honey, and cinnamon.",
       minutes: "5 min",
       serves: "1 bowl",
       why: "Cold, bright, and creamy. Fruit up front, protein underneath, cinnamon like a small celebration.",
+      nutrition: {
+        calories: "420",
+        protein: "14g",
+        fat: "27g",
+        carbs: "37g",
+        fiber: "5g",
+        basis: "Approximate, from USDA averages: 1 cup plain whole-milk yogurt, one medium orange, 1 ounce of walnuts, and 1 teaspoon of honey."
+      },
       ingredients: [
         "1 cup plain yogurt",
         "1 orange, or a handful of clementine slices",
@@ -607,9 +558,19 @@ window.LUMEN_DATA = {
     },
     {
       name: "Skillet greens and eggs",
+      image: "images/skillet-greens-eggs.jpg",
+      alt: "A skillet of eggs with wilted greens, cherry tomatoes, and chili.",
       minutes: "12 min",
       serves: "1 skillet",
       why: "Warm, fast, and savory. Greens for color, eggs for staying power, chili if you want a spark.",
+      nutrition: {
+        calories: "215",
+        protein: "15g",
+        fat: "14g",
+        carbs: "7g",
+        fiber: "3g",
+        basis: "Approximate, from USDA averages: 2 large eggs, 2 cups spinach, a handful of cherry tomatoes, and 1 teaspoon olive oil. Before extra salt."
+      },
       ingredients: [
         "1 teaspoon olive oil",
         "A large handful of spinach or kale",
@@ -626,9 +587,19 @@ window.LUMEN_DATA = {
     },
     {
       name: "Berry sunlight smoothie",
+      image: "images/berry-smoothie.jpg",
+      alt: "A tall glass of thick berry smoothie with fresh berries beside it.",
       minutes: "5 min",
       serves: "1 tall glass",
       why: "A full serving of fruit you can drink. The berries keep it bright even if you hide a handful of spinach in it.",
+      nutrition: {
+        calories: "375",
+        protein: "14g",
+        fat: "11g",
+        carbs: "60g",
+        fiber: "8g",
+        basis: "Approximate, from USDA averages: 1 cup mixed frozen berries, one medium banana, 1 cup 1% milk, and 1 tablespoon peanut butter. Spinach left out. Whole milk is closer to 420 calories."
+      },
       ingredients: [
         "1 cup frozen berries",
         "1 banana",
@@ -644,9 +615,19 @@ window.LUMEN_DATA = {
     },
     {
       name: "Lemon lentils",
+      image: "images/lemon-lentils.jpg",
+      alt: "A bowl of creamy golden lentils with lemon, olive oil, and toast.",
       minutes: "20 min",
       serves: "1 generous bowl",
       why: "A bowl that stays with you. Red lentils turn creamy, lemon wakes them up, and the whole thing costs very little joy to make.",
+      nutrition: {
+        calories: "475",
+        protein: "23g",
+        fat: "16g",
+        carbs: "63g",
+        fiber: "10g",
+        basis: "Approximate, from USDA averages: 1/2 cup dry red lentils, 1 tablespoon olive oil, garlic, spice, and half a lemon. Toast or rice left out."
+      },
       ingredients: [
         "1/2 cup red lentils, rinsed",
         "1 1/2 cups water",
@@ -665,9 +646,19 @@ window.LUMEN_DATA = {
     },
     {
       name: "Lime sweet potato and beans",
+      image: "images/sweet-potato-beans.jpg",
+      alt: "A split roasted sweet potato piled with black beans, lime, and yogurt.",
       minutes: "15 min",
       serves: "1 plate",
       why: "Roasty, limey, and deeply comforting. Orange, black, and green on one plate is a mood before it is a meal.",
+      nutrition: {
+        calories: "350",
+        protein: "17g",
+        fat: "1g",
+        carbs: "67g",
+        fiber: "19g",
+        basis: "Approximate, from USDA averages: one medium baked sweet potato, 1 cup cooked black beans, and half a lime. Yogurt or avocado left out."
+      },
       ingredients: [
         "1 sweet potato",
         "1 cup black beans, rinsed if canned",
@@ -684,9 +675,19 @@ window.LUMEN_DATA = {
     },
     {
       name: "Miso greens on rice",
+      image: "images/miso-greens-rice.jpg",
+      alt: "A bowl of rice with wilted greens, miso broth, sesame, and scallions.",
       minutes: "15 min",
       serves: "1 bowl",
       why: "Savory steam and salt. The kind of bowl that feels like someone made it for you, even when that someone is you.",
+      nutrition: {
+        calories: "280",
+        protein: "7g",
+        fat: "6g",
+        carbs: "48g",
+        fiber: "2g",
+        basis: "Approximate, from USDA averages: 1 cup cooked white rice, 1 teaspoon miso, a large handful of greens, 1 teaspoon oil, and a few drops of sesame oil."
+      },
       ingredients: [
         "1 cup cooked rice, warm",
         "1 teaspoon miso paste",
@@ -704,9 +705,19 @@ window.LUMEN_DATA = {
     },
     {
       name: "Apple-peanut toast",
+      image: "images/apple-peanut-toast.jpg",
+      alt: "Whole-grain toast with peanut butter, thin apple slices, and honey.",
       minutes: "5 min",
       serves: "1 plate",
       why: "Crunch, sweetness, and five minutes. A real breakfast with a little salt at the end so the honey sings.",
+      nutrition: {
+        calories: "490",
+        protein: "16g",
+        fat: "19g",
+        carbs: "68g",
+        fiber: "10g",
+        basis: "Approximate, from USDA averages: 2 slices whole-wheat bread, 2 tablespoons peanut butter, one medium apple, and 1 teaspoon honey."
+      },
       ingredients: [
         "2 slices whole-grain bread",
         "2 tablespoons peanut or almond butter",

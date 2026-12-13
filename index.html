@@ -118,16 +118,6 @@
           <span class="spark s5"></span>
           <span class="spark s6"></span>
         </div>
-        <div class="charge-card stack">
-          <h2>Today’s charge</h2>
-          <div class="lamps">
-            <a class="lamp" id="lamp-move" href="#move"><span class="bulb" aria-hidden="true"></span>Move</a>
-            <a class="lamp" id="lamp-still" href="#still"><span class="bulb" aria-hidden="true"></span>Still</a>
-            <a class="lamp" id="lamp-nourish" href="#nourish"><span class="bulb" aria-hidden="true"></span>Nourish</a>
-          </div>
-          <p id="charge-count">Three lights waiting.</p>
-          <p class="hint" id="charge-hint" hidden>Tap a lit practice again to dim it.</p>
-        </div>
       </div>
     </section>
 
@@ -149,7 +139,12 @@
     <section id="word" class="band band-word" aria-labelledby="word-label">
       <div class="wrap stack">
         <p class="kicker" id="word-label">Word of the day</p>
-        <h2 class="mega-word" id="word-text">Pronoia</h2>
+        <h2 class="mega-word">
+          <button type="button" class="word-hit" id="word-speak" aria-describedby="word-hear">
+            <span id="word-text">Pronoia</span>
+          </button>
+        </h2>
+        <p class="speak-hint" id="word-hear">Tap the word to hear it.</p>
         <p class="say"><span class="say-label">Say</span> <span id="word-say">pro-NOY-uh</span></p>
         <p class="origin" id="word-origin"></p>
         <p class="meaning" id="word-meaning"></p>
@@ -173,49 +168,64 @@
       <div class="wrap stack">
         <p class="kicker">Positive news and facts</p>
         <h2 class="section-title" id="light-label">The bright file</h2>
-        <p class="lede">Real progress, named sources, and facts that can stand up in daylight. Four of them, chosen for this date.</p>
-        <div class="bento" id="fact-grid"></div>
+        <div class="news-bar" id="news-bar">
+          <div class="news-track" id="fact-track"></div>
+        </div>
       </div>
     </section>
 
     <section id="move" class="band band-move" aria-labelledby="move-label">
       <div class="wrap stack">
         <p class="kicker" id="move-label">Healthy exercise</p>
-        <h2 class="section-title">Move like you mean it</h2>
-        <p class="lede">A short practice for a stronger, brighter body. No punishment. No perfect-form police.</p>
-        <h3 class="session-name" id="move-title"></h3>
-        <ul class="chips" id="move-chips"></ul>
-        <p class="why" id="move-why"></p>
-        <ol class="steps" id="move-steps"></ol>
-        <p class="care">Move in a range that feels good. Pain is a stop sign. A smaller version still counts. This is inspiration, not medical advice.</p>
-        <div class="actions">
-          <button type="button" class="btn btn-ghost" id="move-done" aria-pressed="false">I moved</button>
+        <h2 class="section-title">Today’s pose</h2>
+        <div class="pose-layout">
+          <figure class="pose-figure">
+            <img id="pose-photo" alt="">
+          </figure>
+          <div class="stack">
+            <h3 class="session-name" id="move-title"></h3>
+            <p class="sanskrit" id="move-sanskrit"></p>
+            <ul class="chips" id="move-chips"></ul>
+            <p class="why" id="move-why"></p>
+            <p class="benefits" id="move-benefits"></p>
+            <p class="source-line"><a id="move-source" href="" target="_blank" rel="noopener noreferrer">See the pose</a></p>
+          </div>
         </div>
+        <h3 class="block-label">How to practice it</h3>
+        <ol class="steps" id="move-steps"></ol>
       </div>
     </section>
 
     <section id="still" class="band band-still" aria-labelledby="still-label">
       <div class="wrap stack">
         <p class="kicker" id="still-label">Meditation</p>
-        <h2 class="section-title">Get still. Get strong.</h2>
-        <p class="lede">A few deliberate minutes. Calm is not the opposite of power. It is one of the ways power breathes.</p>
-        <h3 class="session-name" id="still-title"></h3>
-        <p class="why" id="still-why"></p>
-        <div class="breath-layout">
+        <h2 class="section-title">Settle the mind</h2>
+        <p class="lede">A slow light, a guided voice, and a tone soft enough to sit inside. Begin when you want company.</p>
+        <div class="sanctuary" id="sanctuary">
+          <div class="sanctuary-wash" aria-hidden="true"></div>
+          <span class="ripple r1" aria-hidden="true"></span>
+          <span class="ripple r2" aria-hidden="true"></span>
+          <span class="ripple r3" aria-hidden="true"></span>
+          <span class="mote m1" aria-hidden="true"></span>
+          <span class="mote m2" aria-hidden="true"></span>
+          <span class="mote m3" aria-hidden="true"></span>
+          <span class="mote m4" aria-hidden="true"></span>
           <div class="breath-stage">
             <div class="breath-ring" id="breath-ring"></div>
             <p class="breath-word" id="breath-word" aria-hidden="true">Ready</p>
           </div>
-          <div class="stack">
-            <p class="note" id="still-note"></p>
-            <p id="breath-cue" aria-live="polite">When you are ready, begin. You can stop anytime.</p>
-            <p class="breath-count" id="breath-count"></p>
-            <div class="actions">
-              <button type="button" class="btn" id="breath-toggle" aria-pressed="false">Begin</button>
-              <button type="button" class="btn btn-ghost" id="still-done" aria-pressed="false">I practiced</button>
-            </div>
-          </div>
         </div>
+        <h3 class="session-name" id="still-title"></h3>
+        <p class="why" id="still-why"></p>
+        <p class="note" id="still-note"></p>
+        <p class="guide-line" id="breath-cue" aria-live="polite">When you are ready, begin. You can stop anytime.</p>
+        <p class="breath-count" id="breath-count"></p>
+        <div class="actions">
+          <button type="button" class="btn" id="breath-toggle" aria-pressed="false">Begin guided practice</button>
+          <label class="check"><input type="checkbox" id="voice-on" checked> Voice</label>
+          <label class="check"><input type="checkbox" id="tone-on" checked> Soft tone</label>
+        </div>
+        <p class="care">Headphones make the voice clearer. Stop whenever you like. This is a calming practice, not medical care.</p>
       </div>
     </section>
 
@@ -224,9 +234,23 @@
         <p class="kicker" id="nourish-label">Food</p>
         <h2 class="section-title">Eat the sunlight</h2>
         <p class="lede">Color, warmth, and enough. Eat like you are someone you want to take care of.</p>
+        <figure class="plate">
+          <img id="food-photo" alt="">
+        </figure>
         <h3 class="session-name" id="food-title"></h3>
         <ul class="chips" id="food-chips"></ul>
         <p class="why" id="food-why"></p>
+        <div class="nutrition">
+          <h3 class="block-label">Nutrition</h3>
+          <p class="nutrition-cal"><strong id="food-cal"></strong> <span>calories</span></p>
+          <dl class="nutrition-grid">
+            <div><dt>Protein</dt><dd id="food-protein"></dd></div>
+            <div><dt>Fat</dt><dd id="food-fat"></dd></div>
+            <div><dt>Carbs</dt><dd id="food-carbs"></dd></div>
+            <div><dt>Fiber</dt><dd id="food-fiber"></dd></div>
+          </dl>
+          <p class="nutrition-basis" id="food-basis"></p>
+        </div>
         <div class="recipe">
           <div>
             <h3 class="block-label">Ingredients</h3>
@@ -238,29 +262,9 @@
           </div>
         </div>
         <p class="care">Swap anything. Skip what does not agree with you. Enough is the goal.</p>
-        <div class="actions">
-          <button type="button" class="btn btn-ghost" id="food-done" aria-pressed="false">I nourished</button>
-        </div>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>Lumen keeps a daily file of good news, a mindset word, a quote, and three small rituals. Facts name their sources. The word, quote, and cards stay put all day, then change with the date on your device. Practices are gentle starting points, not medical advice.</p>
-    </div>
-  </footer>
-
-  <p id="charge-status" class="visually-hidden" aria-live="polite"></p>
-
-  <div class="dawn" id="dawn" hidden role="status">
-    <div class="dawn-sun" aria-hidden="true"></div>
-    <div class="dawn-copy">
-      <p class="dawn-title">The day is lit.</p>
-      <p>You moved, you got still, and you fed your body. Carry that power into the next hour.</p>
-    </div>
-    <button type="button" class="btn btn-gold" id="dawn-close">Carry it</button>
-  </div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>

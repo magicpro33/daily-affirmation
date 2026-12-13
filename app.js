@@ -4,14 +4,14 @@
 
   const ids = [
     "today-date", "greeting", "hero-line", "tease-tag", "tease-title",
-    "lamp-move", "lamp-still", "lamp-nourish", "charge-count", "charge-hint", "charge-status",
-    "word-text", "word-say", "word-origin", "word-meaning", "word-practice",
-    "quote-text", "quote-by", "quote-use", "fact-grid",
-    "move-title", "move-why", "move-chips", "move-steps", "move-done",
+    "word-text", "word-say", "word-origin", "word-meaning", "word-practice", "word-speak", "word-hear",
+    "quote-text", "quote-by", "quote-use", "fact-track", "news-bar",
+    "move-title", "move-sanskrit", "move-why", "move-benefits", "move-chips", "move-steps",
+    "pose-photo", "move-source",
     "still-title", "still-why", "still-note", "breath-ring", "breath-word", "breath-cue",
-    "breath-count", "breath-toggle", "still-done",
-    "food-title", "food-why", "food-chips", "food-ingredients", "food-steps", "food-done",
-    "dawn", "dawn-close"
+    "breath-count", "breath-toggle", "voice-on", "tone-on",
+    "food-title", "food-why", "food-chips", "food-ingredients", "food-steps", "food-photo",
+    "food-cal", "food-protein", "food-fat", "food-carbs", "food-fiber", "food-basis"
   ];
   const el = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
 
@@ -29,138 +29,12 @@
     return list[mod(dayNumber(new Date()) + (shift || 0), list.length)];
   }
 
-  function take(list, count) {
-    const start = mod(dayNumber(new Date()) * count, list.length);
-    const out = [];
-    for (let i = 0; i < list.length && out.length < count; i += 1) {
-      out.push(list[(start + i) % list.length]);
-    }
-    return out;
-  }
-
-  function storageKey(date) {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, "0");
-    const d = String(date.getDate()).padStart(2, "0");
-    return `lumen-${y}-${m}-${d}`;
-  }
-
-  function emptyCharge() {
-    return { move: false, still: false, nourish: false };
-  }
-
-  function loadCharge() {
-    try {
-      const raw = localStorage.getItem(storageKey(new Date()));
-      if (!raw) return emptyCharge();
-      const parsed = JSON.parse(raw);
-      return {
-        move: Boolean(parsed.move),
-        still: Boolean(parsed.still),
-        nourish: Boolean(parsed.nourish)
-      };
-    } catch (error) {
-      return emptyCharge();
-    }
-  }
-
-  function saveCharge(state) {
-    try {
-      localStorage.setItem(storageKey(new Date()), JSON.stringify(state));
-    } catch (error) {
-      /* Private mode can block storage. The lights still work for this visit. */
-    }
-  }
-
   function greeting(date) {
     const hour = date.getHours();
     if (hour < 5) return "Still glowing.";
     if (hour < 12) return "Good morning.";
     if (hour < 17) return "Good afternoon.";
     return "Good evening.";
-  }
-
-  function countLine(state) {
-    const n = [state.move, state.still, state.nourish].filter(Boolean).length;
-    return ["Three lights waiting.", "One light on.", "Two lights on.", "The day is lit."][n];
-  }
-
-  function flash() {
-    document.body.classList.add("is-flash");
-    window.setTimeout(() => document.body.classList.remove("is-flash"), 700);
-  }
-
-  let dawnTimer = 0;
-
-  function showDawn() {
-    el.dawn.hidden = false;
-    window.clearTimeout(dawnTimer);
-    dawnTimer = window.setTimeout(() => {
-      el.dawn.hidden = true;
-    }, 8000);
-  }
-
-  function renderCharge(state) {
-    const map = [
-      [el["lamp-move"], state.move, "Move"],
-      [el["lamp-still"], state.still, "Still"],
-      [el["lamp-nourish"], state.nourish, "Nourish"]
-    ];
-    map.forEach(([lamp, on, name]) => {
-      lamp.classList.toggle("is-lit", on);
-      lamp.setAttribute(
-        "aria-label",
-        on ? `${name}, lit. Go to that practice.` : `${name}, not yet lit. Go to that practice.`
-      );
-    });
-    el["charge-count"].textContent = countLine(state);
-    el["charge-hint"].hidden = !(state.move || state.still || state.nourish);
-    if (!(state.move && state.still && state.nourish)) {
-      el.dawn.hidden = true;
-      window.clearTimeout(dawnTimer);
-    }
-    paintDone(el["move-done"], state.move, "I moved", "Move is lit");
-    paintDone(el["still-done"], state.still, "I practiced", "Stillness is lit");
-    paintDone(el["food-done"], state.nourish, "I nourished", "Nourish is lit");
-  }
-
-  function paintDone(button, on, offLabel, onLabel) {
-    button.textContent = on ? onLabel : offLabel;
-    button.classList.toggle("is-on", on);
-    button.setAttribute("aria-pressed", String(on));
-  }
-
-  function announce(state, key) {
-    const names = { move: "Move", still: "Stillness", nourish: "Nourish" };
-    const n = [state.move, state.still, state.nourish].filter(Boolean).length;
-    const verb = state[key] ? "is lit" : "is dimmed";
-    el["charge-status"].textContent = `${names[key]} ${verb}. ${n} of 3.`;
-  }
-
-  function toggleCharge(key) {
-    const state = loadCharge();
-    const wasFull = state.move && state.still && state.nourish;
-    state[key] = !state[key];
-    saveCharge(state);
-    renderCharge(state);
-    if (state[key]) flash();
-    if (state.move && state.still && state.nourish && !wasFull) showDawn();
-    announce(state, key);
-  }
-
-  function light(key) {
-    const state = loadCharge();
-    if (state[key]) {
-      renderCharge(state);
-      return;
-    }
-    const wasFull = state.move && state.still && state.nourish;
-    state[key] = true;
-    saveCharge(state);
-    renderCharge(state);
-    flash();
-    if (state.move && state.still && state.nourish && !wasFull) showDawn();
-    announce(state, key);
   }
 
   function fillList(list, items) {
@@ -172,34 +46,86 @@
     });
   }
 
+  function toneFor(tag) {
+    const map = { Planet: "tone-planet", Health: "tone-health", Energy: "tone-energy", People: "tone-people" };
+    return map[tag] || "tone-people";
+  }
+
   function factCard(fact) {
     const card = document.createElement("article");
-    card.className = `card ${fact.kind}`;
+    card.className = `news-card ${toneFor(fact.tag)}`;
+    const figure = document.createElement("figure");
+    figure.className = "news-figure";
+    const img = document.createElement("img");
+    img.src = fact.image;
+    img.alt = fact.alt;
+    const cap = document.createElement("figcaption");
+    cap.className = "news-illus";
+    cap.textContent = "Illustration";
+    figure.append(img, cap);
+    const copy = document.createElement("div");
+    copy.className = "news-copy";
+    const date = document.createElement("p");
+    date.className = "news-date";
+    date.textContent = fact.date;
     const tag = document.createElement("p");
     tag.className = "tag";
     tag.textContent = fact.tag;
-    card.appendChild(tag);
-    if (fact.kind === "stat") {
-      const num = document.createElement("p");
-      num.className = "stat-num";
-      num.textContent = fact.stat;
-      card.appendChild(num);
-    }
     const title = document.createElement("h3");
     title.textContent = fact.title;
     const body = document.createElement("p");
     body.textContent = fact.body;
-    const source = document.createElement("p");
+    const source = document.createElement("a");
     source.className = "source";
+    source.href = fact.sourceUrl;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
     source.textContent = fact.source;
-    card.append(title, body, source);
+    source.addEventListener("click", (event) => event.stopPropagation());
+    copy.append(date, tag, title, body, source);
+    card.append(figure, copy);
     return card;
+  }
+
+  if (window.speechSynthesis) window.speechSynthesis.getVoices();
+
+  function speak(text, rate) {
+    const synth = window.speechSynthesis;
+    if (!synth) return false;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = rate || 0.86;
+    utter.pitch = 1;
+    utter.volume = 1;
+    const voices = synth.getVoices();
+    const voice = voices.find((item) => item.lang === "en-US")
+      || voices.find((item) => item.lang && item.lang.startsWith("en"));
+    if (voice) utter.voice = voice;
+    const say = () => {
+      synth.resume();
+      synth.speak(utter);
+    };
+    if (synth.speaking || synth.pending) {
+      synth.cancel();
+      window.setTimeout(say, 80);
+    } else {
+      say();
+    }
+    return true;
+  }
+
+  let wordClip = null;
+  function stopWordClip() {
+    if (!wordClip) return;
+    wordClip.pause();
+    wordClip = null;
   }
 
   const now = new Date();
   const word = pick(data.words, 0);
   const quote = pick(data.quotes, 3);
-  const facts = take(data.facts, 4);
+  const facts = data.facts;
+  const tease = pick(facts, 1);
   const move = pick(data.moves, 1);
   const still = pick(data.stills, 4);
   const food = pick(data.foods, 2);
@@ -212,7 +138,6 @@
   }).format(now);
   el.greeting.textContent = greeting(now);
   el["hero-line"].textContent = pick(data.heroLines, 2);
-  const tease = facts.find((fact) => fact.kind === "story") || facts[0];
   el["tease-tag"].textContent = tease.tag;
   el["tease-title"].textContent = tease.title;
 
@@ -227,16 +152,82 @@
   carryBody.textContent = word.practice;
   el["word-practice"].replaceChildren(carry, carryBody);
 
+  let guiding = false;
+  el["word-speak"].addEventListener("click", () => {
+    if (guiding) {
+      el["word-hear"].textContent = "The practice is speaking. Hear the word when it rests.";
+      return;
+    }
+    stopWordClip();
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    const clip = new Audio(`audio/${word.word.toLowerCase()}.wav`);
+    wordClip = clip;
+    clip.addEventListener("playing", () => {
+      el["word-hear"].textContent = "Playing the word.";
+    });
+    clip.addEventListener("ended", () => {
+      el["word-hear"].textContent = "Tap the word to hear it again.";
+    });
+    const started = clip.play();
+    if (started && started.catch) {
+      started.catch(() => {
+        const spoken = word.say.replace(/-/g, " ");
+        const ok = speak(`${word.word}. ${spoken}`, 0.82);
+        el["word-hear"].textContent = ok
+          ? "Playing the word."
+          : "This browser cannot speak aloud. The pronunciation is written just below.";
+      });
+    }
+  });
+
   el["quote-text"].textContent = quote.text;
   el["quote-by"].textContent = quote.by;
   el["quote-use"].textContent = quote.use;
 
-  el["fact-grid"].replaceChildren(...facts.map(factCard));
+  const newsGroup = document.createElement("div");
+  newsGroup.className = "news-group";
+  facts.forEach((fact) => newsGroup.appendChild(factCard(fact)));
+  const newsClone = newsGroup.cloneNode(true);
+  newsClone.setAttribute("aria-hidden", "true");
+  el["fact-track"].replaceChildren(newsGroup, newsClone);
+
+  function setNewsPaused(paused) {
+    el["fact-track"].classList.toggle("is-paused", paused);
+    if (el["news-bar"].getAttribute("role") === "button") {
+      el["news-bar"].setAttribute("aria-pressed", String(paused));
+    }
+  }
+
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!finePointer) {
+    el["news-bar"].setAttribute("role", "button");
+    el["news-bar"].tabIndex = 0;
+    el["news-bar"].setAttribute("aria-label", "Start or stop the news");
+    el["news-bar"].setAttribute("aria-pressed", "false");
+    const toggleNews = () => setNewsPaused(!el["fact-track"].classList.contains("is-paused"));
+    el["news-bar"].addEventListener("click", toggleNews);
+    el["news-bar"].addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleNews();
+      }
+    });
+  }
+
+  if (reduce) {
+    el["fact-track"].classList.add("is-paused");
+  }
 
   el["move-title"].textContent = move.name;
+  el["move-sanskrit"].textContent = move.sanskrit;
   el["move-why"].textContent = move.why;
+  el["move-benefits"].textContent = move.benefits;
   fillList(el["move-chips"], [move.minutes, move.energy]);
   fillList(el["move-steps"], move.steps);
+  el["pose-photo"].src = move.image;
+  el["pose-photo"].alt = move.alt;
+  el["move-source"].href = move.sourceUrl;
+  el["move-source"].textContent = move.source;
 
   el["still-title"].textContent = still.name;
   el["still-why"].textContent = still.why;
@@ -247,22 +238,59 @@
   fillList(el["food-chips"], [food.minutes, food.serves]);
   fillList(el["food-ingredients"], food.ingredients);
   fillList(el["food-steps"], food.steps);
-
-  renderCharge(loadCharge());
-
-  el["move-done"].addEventListener("click", () => toggleCharge("move"));
-  el["still-done"].addEventListener("click", () => toggleCharge("still"));
-  el["food-done"].addEventListener("click", () => toggleCharge("nourish"));
-  el["dawn-close"].addEventListener("click", () => {
-    el.dawn.hidden = true;
-    window.clearTimeout(dawnTimer);
-  });
+  el["food-photo"].src = food.image;
+  el["food-photo"].alt = food.alt;
+  el["food-cal"].textContent = food.nutrition.calories;
+  el["food-protein"].textContent = food.nutrition.protein;
+  el["food-fat"].textContent = food.nutrition.fat;
+  el["food-carbs"].textContent = food.nutrition.carbs;
+  el["food-fiber"].textContent = food.nutrition.fiber;
+  el["food-basis"].textContent = food.nutrition.basis;
 
   let runId = 0;
+  let pad = null;
+
+  function startPad() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx || pad) return;
+    const ctx = new Ctx();
+    const master = ctx.createGain();
+    master.gain.value = 0.018;
+    master.connect(ctx.destination);
+    const oscs = [174, 261.63].map((freq) => {
+      const osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      osc.connect(master);
+      osc.start();
+      return osc;
+    });
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.frequency.value = 0.07;
+    lfoGain.gain.value = 0.006;
+    lfo.connect(lfoGain);
+    lfoGain.connect(master.gain);
+    lfo.start();
+    oscs.push(lfo);
+    pad = { ctx, oscs };
+  }
+
+  function stopPad() {
+    if (!pad) return;
+    pad.oscs.forEach((osc) => {
+      try { osc.stop(); } catch (error) { /* already stopped */ }
+    });
+    pad.ctx.close();
+    pad = null;
+  }
 
   function stopPractice(message) {
     runId += 1;
-    el["breath-toggle"].textContent = "Begin";
+    guiding = false;
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopPad();
+    el["breath-toggle"].textContent = "Begin guided practice";
     el["breath-toggle"].setAttribute("aria-pressed", "false");
     el["breath-ring"].style.transitionDuration = "0.4s";
     el["breath-ring"].style.transform = "scale(0.8)";
@@ -272,12 +300,15 @@
   }
 
   function startPractice() {
+    stopWordClip();
     const id = runId + 1;
     runId = id;
+    guiding = true;
     let cycle = 0;
     let step = 0;
     el["breath-toggle"].textContent = "Stop";
     el["breath-toggle"].setAttribute("aria-pressed", "true");
+    if (el["tone-on"].checked) startPad();
 
     function next() {
       if (id !== runId) return;
@@ -286,12 +317,15 @@
         cycle += 1;
         if (cycle >= still.cycles) {
           runId += 1;
+          guiding = false;
+          if (window.speechSynthesis) window.speechSynthesis.cancel();
+          stopPad();
           el["breath-toggle"].textContent = "Begin again";
           el["breath-toggle"].setAttribute("aria-pressed", "false");
           el["breath-word"].textContent = "Done";
           el["breath-cue"].textContent = "You stayed with it. That is strength.";
           el["breath-count"].textContent = "Practice complete";
-          light("still");
+          speak("You stayed with it. That is strength.", 0.86);
           return;
         }
       }
@@ -301,6 +335,7 @@
       el["breath-count"].textContent = `Round ${cycle + 1} of ${still.cycles}`;
       el["breath-ring"].style.transitionDuration = reduce ? "0s" : `${phase.seconds}s`;
       el["breath-ring"].style.transform = `scale(${phase.scale})`;
+      if (el["voice-on"].checked) speak(phase.cue.replace("—", "."), 0.84);
       window.setTimeout(() => {
         if (id !== runId) return;
         step += 1;
@@ -313,8 +348,14 @@
 
   el["breath-toggle"].addEventListener("click", () => {
     const running = el["breath-toggle"].getAttribute("aria-pressed") === "true";
-    if (running) stopPractice("Paused. The light does not leave just because you stopped.");
+    if (running) stopPractice("Paused. The quiet is still here when you want it.");
     else startPractice();
+  });
+
+  el["tone-on"].addEventListener("change", () => {
+    if (!guiding) return;
+    if (el["tone-on"].checked) startPad();
+    else stopPad();
   });
 
   const links = Array.from(document.querySelectorAll(".node"));
