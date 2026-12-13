@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFF6EA">
+  <meta name="description" content="Lumen is a daily dose of positive news, a mindset word, an inspirational quote, and rituals for movement, meditation, and food.">
+  <title>Lumen — Light up the day</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FFB703'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23FF8A1E' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,700;1,9..144,560;1,9..144,700&family=Outfit:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#today">Skip to today</a>
+  <header class="top">
+    <div class="top-bar">
+      <a class="mark" href="#today">
+        <span class="mark-sun" aria-hidden="true"></span>
+        <span>
+          <span class="mark-name">Lumen</span>
+          <span class="mark-tag">Light up the day</span>
+        </span>
+      </a>
+      <p class="today-date" id="today-date">Today</p>
+    </div>
+    <nav class="charge" aria-label="Main">
+      <a class="node node-today is-active" href="#today" aria-current="location">
+        <span class="orb-bob"><span class="orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"></path>
+          </svg>
+        </span></span>
+        <span class="node-label">Today</span>
+      </a>
+      <a class="node node-word" href="#word">
+        <span class="orb-bob"><span class="orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="M12 3.2l1.8 4.6 5 .4-3.8 3.2 1.2 4.9L12 13.8 7.8 16.3l1.2-4.9L5.2 8.2l5-.4L12 3.2z"></path>
+          </svg>
+        </span></span>
+        <span class="node-label">Word</span>
+      </a>
+      <a class="node node-quote" href="#quote">
+        <span class="orb-bob"><span class="orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 7H6.2C5 9.1 4.4 11 4.4 13.2V17H9.2v-4.6H7.2c.1-1.3.5-2.5 1.2-3.6L10 7zm9.2 0h-3.8c-1.2 2.1-1.8 4-1.8 6.2V17h4.8v-4.6h-2c.1-1.3.5-2.5 1.2-3.6l1.6-1.8z"></path>
+          </svg>
+        </span></span>
+        <span class="node-label">Quote</span>
+      </a>
+      <a class="node node-light" href="#light">
+        <span class="orb-bob"><span class="orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V10"></path>
+            <path d="M8 13l4-6 4 6"></path>
+            <path d="M12 19.2a2 2 0 1 0 0.01 0"></path>
+            <path d="M5 19.5h14"></path>
+          </svg>
+        </span></span>
+        <span class="node-label">Light</span>
+      </a>
+      <a class="node node-move" href="#move">
+        <span class="orb-bob"><span class="orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4.2l2.1-5.2 3.8 10.2 2.2-5H21"></path>
+          </svg>
+        </span></span>
+        <span class="node-label">Move</span>
+      </a>
+      <a class="node node-still" href="#still">
+        <span class="orb-bob"><span class="orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"></circle>
+            <circle cx="12" cy="12" r="7"></circle>
+          </svg>
+        </span></span>
+        <span class="node-label">Still</span>
+      </a>
+      <a class="node node-nourish" href="#nourish">
+        <span class="orb-bob"><span class="orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19C5 11 10.5 5.2 20 4.2 19 13.2 13.2 19 5 19z"></path>
+            <path d="M9 16c1.6-1.8 3.4-4.2 5.6-7.2"></path>
+          </svg>
+        </span></span>
+        <span class="node-label">Nourish</span>
+      </a>
+    </nav>
+  </header>
+
+  <noscript>
+    <p class="noscript">Lumen needs JavaScript to bring up today’s word, quote, and rituals.</p>
+  </noscript>
+
+  <main>
+    <section id="today" class="wrap hero" aria-labelledby="greeting">
+      <div class="hero-copy stack">
+        <p class="kicker">Today’s light</p>
+        <h1 id="greeting">Good day.</h1>
+        <p class="hero-line" id="hero-line">The light is already on its way to you.</p>
+        <a class="tease" href="#light">
+          <span class="kicker" id="tease-tag">Bright file</span>
+          <strong id="tease-title">A good fact is loading.</strong>
+          <span class="tease-go">Open the bright file</span>
+        </a>
+      </div>
+      <div class="hero-visual">
+        <div class="sun-wrap" aria-hidden="true">
+          <div class="sun-rays"></div>
+          <div class="sun-core"></div>
+          <span class="spark s1"></span>
+          <span class="spark s2"></span>
+          <span class="spark s3"></span>
+          <span class="spark s4"></span>
+          <span class="spark s5"></span>
+          <span class="spark s6"></span>
+        </div>
+        <div class="charge-card stack">
+          <h2>Today’s charge</h2>
+          <div class="lamps">
+            <a class="lamp" id="lamp-move" href="#move"><span class="bulb" aria-hidden="true"></span>Move</a>
+            <a class="lamp" id="lamp-still" href="#still"><span class="bulb" aria-hidden="true"></span>Still</a>
+            <a class="lamp" id="lamp-nourish" href="#nourish"><span class="bulb" aria-hidden="true"></span>Nourish</a>
+          </div>
+          <p id="charge-count">Three lights waiting.</p>
+          <p class="hint" id="charge-hint" hidden>Tap a lit practice again to dim it.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <div class="ribbon-group">
+          <span>Pronoia</span><span>Meraki</span><span>Mudita</span><span>Ubuntu</span>
+          <span>Ikigai</span><span>Firgun</span><span>Sisu</span><span>Eudaimonia</span>
+          <span>Vorfreude</span><span>Respair</span><span>Agape</span><span>Querencia</span>
+        </div>
+        <div class="ribbon-group">
+          <span>Pronoia</span><span>Meraki</span><span>Mudita</span><span>Ubuntu</span>
+          <span>Ikigai</span><span>Firgun</span><span>Sisu</span><span>Eudaimonia</span>
+          <span>Vorfreude</span><span>Respair</span><span>Agape</span><span>Querencia</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="word" class="band band-word" aria-labelledby="word-label">
+      <div class="wrap stack">
+        <p class="kicker" id="word-label">Word of the day</p>
+        <h2 class="mega-word" id="word-text">Pronoia</h2>
+        <p class="say"><span class="say-label">Say</span> <span id="word-say">pro-NOY-uh</span></p>
+        <p class="origin" id="word-origin"></p>
+        <p class="meaning" id="word-meaning"></p>
+        <div class="practice" id="word-practice"></div>
+      </div>
+    </section>
+
+    <section id="quote" class="band band-quote" aria-labelledby="quote-label">
+      <div class="wrap quote-layout">
+        <p class="kicker" id="quote-label">Inspirational quote</p>
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <figure>
+          <blockquote id="quote-text"></blockquote>
+          <figcaption id="quote-by"></figcaption>
+        </figure>
+        <p class="use" id="quote-use"></p>
+      </div>
+    </section>
+
+    <section id="light" class="band band-light" aria-labelledby="light-label">
+      <div class="wrap stack">
+        <p class="kicker">Positive news and facts</p>
+        <h2 class="section-title" id="light-label">The bright file</h2>
+        <p class="lede">Real progress, named sources, and facts that can stand up in daylight. Four of them, chosen for this date.</p>
+        <div class="bento" id="fact-grid"></div>
+      </div>
+    </section>
+
+    <section id="move" class="band band-move" aria-labelledby="move-label">
+      <div class="wrap stack">
+        <p class="kicker" id="move-label">Healthy exercise</p>
+        <h2 class="section-title">Move like you mean it</h2>
+        <p class="lede">A short practice for a stronger, brighter body. No punishment. No perfect-form police.</p>
+        <h3 class="session-name" id="move-title"></h3>
+        <ul class="chips" id="move-chips"></ul>
+        <p class="why" id="move-why"></p>
+        <ol class="steps" id="move-steps"></ol>
+        <p class="care">Move in a range that feels good. Pain is a stop sign. A smaller version still counts. This is inspiration, not medical advice.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="move-done" aria-pressed="false">I moved</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="still" class="band band-still" aria-labelledby="still-label">
+      <div class="wrap stack">
+        <p class="kicker" id="still-label">Meditation</p>
+        <h2 class="section-title">Get still. Get strong.</h2>
+        <p class="lede">A few deliberate minutes. Calm is not the opposite of power. It is one of the ways power breathes.</p>
+        <h3 class="session-name" id="still-title"></h3>
+        <p class="why" id="still-why"></p>
+        <div class="breath-layout">
+          <div class="breath-stage">
+            <div class="breath-ring" id="breath-ring"></div>
+            <p class="breath-word" id="breath-word" aria-hidden="true">Ready</p>
+          </div>
+          <div class="stack">
+            <p class="note" id="still-note"></p>
+            <p id="breath-cue" aria-live="polite">When you are ready, begin. You can stop anytime.</p>
+            <p class="breath-count" id="breath-count"></p>
+            <div class="actions">
+              <button type="button" class="btn" id="breath-toggle" aria-pressed="false">Begin</button>
+              <button type="button" class="btn btn-ghost" id="still-done" aria-pressed="false">I practiced</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nourish" class="band band-nourish" aria-labelledby="nourish-label">
+      <div class="wrap stack">
+        <p class="kicker" id="nourish-label">Food</p>
+        <h2 class="section-title">Eat the sunlight</h2>
+        <p class="lede">Color, warmth, and enough. Eat like you are someone you want to take care of.</p>
+        <h3 class="session-name" id="food-title"></h3>
+        <ul class="chips" id="food-chips"></ul>
+        <p class="why" id="food-why"></p>
+        <div class="recipe">
+          <div>
+            <h3 class="block-label">Ingredients</h3>
+            <ul class="ingredients" id="food-ingredients"></ul>
+          </div>
+          <div>
+            <h3 class="block-label">Method</h3>
+            <ol class="steps" id="food-steps"></ol>
+          </div>
+        </div>
+        <p class="care">Swap anything. Skip what does not agree with you. Enough is the goal.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="food-done" aria-pressed="false">I nourished</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Lumen keeps a daily file of good news, a mindset word, a quote, and three small rituals. Facts name their sources. The word, quote, and cards stay put all day, then change with the date on your device. Practices are gentle starting points, not medical advice.</p>
+    </div>
+  </footer>
+
+  <p id="charge-status" class="visually-hidden" aria-live="polite"></p>
+
+  <div class="dawn" id="dawn" hidden role="status">
+    <div class="dawn-sun" aria-hidden="true"></div>
+    <div class="dawn-copy">
+      <p class="dawn-title">The day is lit.</p>
+      <p>You moved, you got still, and you fed your body. Carry that power into the next hour.</p>
+    </div>
+    <button type="button" class="btn btn-gold" id="dawn-close">Carry it</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
