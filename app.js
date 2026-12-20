@@ -9,7 +9,7 @@
     "move-title", "move-sanskrit", "move-why", "move-benefits", "move-chips", "move-steps",
     "pose-photo", "move-source",
     "still-title", "still-why", "still-note", "breath-ring", "breath-word", "breath-cue",
-    "breath-count", "breath-toggle", "voice-on", "tone-on",
+    "breath-count", "breath-toggle",
     "food-title", "food-why", "food-chips", "food-ingredients", "food-steps", "food-photo",
     "food-cal", "food-protein", "food-fat", "food-carbs", "food-fiber", "food-basis"
   ];
@@ -125,27 +125,6 @@
     wordClip = null;
   }
 
-  let guideClip = null;
-  function stopGuideClip() {
-    if (!guideClip) return;
-    guideClip.pause();
-    guideClip = null;
-  }
-
-  function speakGuide(phase) {
-    stopGuideClip();
-    if (!phase.audio) {
-      speak(phase.cue.replace("—", "."), 0.84);
-      return;
-    }
-    const clip = new Audio(phase.audio);
-    guideClip = clip;
-    const started = clip.play();
-    if (started && started.catch) {
-      started.catch(() => speak(phase.cue.replace("—", "."), 0.84));
-    }
-  }
-
   const now = new Date();
   const word = pick(data.words, 0);
   const quote = pick(data.quotes, 3);
@@ -183,7 +162,7 @@
   let guiding = false;
   el["word-speak"].addEventListener("click", () => {
     if (guiding) {
-      el["word-hear"].textContent = "The practice is speaking. Hear the word when it rests.";
+      el["word-hear"].textContent = "The practice is underway. Hear the word when it rests.";
       return;
     }
     stopWordClip();
@@ -278,37 +257,69 @@
   let runId = 0;
   let pad = null;
 
+  function strikeBowl(ctx, when, base) {
+    [1, 2.02, 2.97, 4.18].forEach((ratio, index) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = base * ratio;
+      const peak = 0.07 / (index + 1);
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(peak, when + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + 5.5 + index * 0.6);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(when);
+      osc.stop(when + 6.4 + index * 0.6);
+    });
+  }
+
   function startPad() {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx || pad) return;
     const ctx = new Ctx();
-    const master = ctx.createGain();
-    master.gain.value = 0.018;
-    master.connect(ctx.destination);
-    const oscs = [174, 261.63].map((freq) => {
-      const osc = ctx.createOscillator();
-      osc.type = "sine";
-      osc.frequency.value = freq;
-      osc.connect(master);
-      osc.start();
-      return osc;
-    });
-    const lfo = ctx.createOscillator();
-    const lfoGain = ctx.createGain();
-    lfo.frequency.value = 0.07;
-    lfoGain.gain.value = 0.006;
-    lfo.connect(lfoGain);
-    lfoGain.connect(master.gain);
-    lfo.start();
-    oscs.push(lfo);
-    pad = { ctx, oscs };
+    if (ctx.state === "suspended") ctx.resume();
+
+    const frames = ctx.sampleRate * 2;
+    const buffer = ctx.createBuffer(1, frames, ctx.sampleRate);
+    const samples = buffer.getChannelData(0);
+    let drift = 0;
+    for (let i = 0; i < frames; i += 1) {
+      drift = (drift + (Math.random() * 2 - 1) * 0.02) / 1.02;
+      samples[i] = drift * 3.2;
+    }
+    const water = ctx.createBufferSource();
+    water.buffer = buffer;
+    water.loop = true;
+    const low = ctx.createBiquadFilter();
+    low.type = "lowpass";
+    low.frequency.value = 1400;
+    const high = ctx.createBiquadFilter();
+    high.type = "highpass";
+    high.frequency.value = 280;
+    const waterGain = ctx.createGain();
+    waterGain.gain.value = 0.05;
+    water.connect(high);
+    high.connect(low);
+    low.connect(waterGain);
+    waterGain.connect(ctx.destination);
+    water.start();
+
+    const bowls = [196, 247, 294];
+    let bowlIndex = 1;
+    strikeBowl(ctx, ctx.currentTime, bowls[0]);
+    const bowlTimer = window.setInterval(() => {
+      if (!pad) return;
+      strikeBowl(ctx, ctx.currentTime, bowls[bowlIndex % bowls.length]);
+      bowlIndex += 1;
+    }, 8000);
+    pad = { ctx, water, bowlTimer };
   }
 
   function stopPad() {
     if (!pad) return;
-    pad.oscs.forEach((osc) => {
-      try { osc.stop(); } catch (error) { /* already stopped */ }
-    });
+    window.clearInterval(pad.bowlTimer);
+    try { pad.water.stop(); } catch (error) { /* already stopped */ }
     pad.ctx.close();
     pad = null;
   }
@@ -316,10 +327,8 @@
   function stopPractice(message) {
     runId += 1;
     guiding = false;
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
-    stopGuideClip();
     stopPad();
-    el["breath-toggle"].textContent = "Begin guided practice";
+    el["breath-toggle"].textContent = "Begin practice";
     el["breath-toggle"].setAttribute("aria-pressed", "false");
     el["breath-ring"].style.transitionDuration = "0.4s";
     el["breath-ring"].style.transform = "scale(0.8)";
@@ -337,7 +346,7 @@
     let step = 0;
     el["breath-toggle"].textContent = "Stop";
     el["breath-toggle"].setAttribute("aria-pressed", "true");
-    if (el["tone-on"].checked) startPad();
+    startPad();
 
     function next() {
       if (id !== runId) return;
@@ -347,15 +356,12 @@
         if (cycle >= still.cycles) {
           runId += 1;
           guiding = false;
-          if (window.speechSynthesis) window.speechSynthesis.cancel();
-          stopGuideClip();
           stopPad();
           el["breath-toggle"].textContent = "Begin again";
           el["breath-toggle"].setAttribute("aria-pressed", "false");
           el["breath-word"].textContent = "Done";
           el["breath-cue"].textContent = "You stayed with it. That is strength.";
           el["breath-count"].textContent = "Practice complete";
-          if (el["voice-on"].checked) speakGuide({ audio: "audio/guide/done.mp3", cue: "You stayed with it. That is strength." });
           return;
         }
       }
@@ -365,7 +371,6 @@
       el["breath-count"].textContent = `Round ${cycle + 1} of ${still.cycles}`;
       el["breath-ring"].style.transitionDuration = reduce ? "0s" : `${phase.seconds}s`;
       el["breath-ring"].style.transform = `scale(${phase.scale})`;
-      if (el["voice-on"].checked) speakGuide(phase);
       window.setTimeout(() => {
         if (id !== runId) return;
         step += 1;
@@ -380,12 +385,6 @@
     const running = el["breath-toggle"].getAttribute("aria-pressed") === "true";
     if (running) stopPractice("Paused. The quiet is still here when you want it.");
     else startPractice();
-  });
-
-  el["tone-on"].addEventListener("change", () => {
-    if (!guiding) return;
-    if (el["tone-on"].checked) startPad();
-    else stopPad();
   });
 
   const links = Array.from(document.querySelectorAll(".node"));
