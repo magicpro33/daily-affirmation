@@ -57,11 +57,15 @@
     const figure = document.createElement("figure");
     figure.className = "news-figure";
     const img = document.createElement("img");
-    img.src = fact.image;
-    img.alt = fact.alt;
+    img.alt = fact.alt || fact.title;
+    if (fact.image) img.src = fact.image;
+    else figure.hidden = true;
+    img.addEventListener("error", () => {
+      figure.hidden = true;
+    });
     const cap = document.createElement("figcaption");
     cap.className = "news-illus";
-    cap.textContent = "Illustration";
+    cap.textContent = fact.imageKind || "Illustration";
     figure.append(img, cap);
     const copy = document.createElement("div");
     copy.className = "news-copy";
@@ -121,10 +125,34 @@
     wordClip = null;
   }
 
+  let guideClip = null;
+  function stopGuideClip() {
+    if (!guideClip) return;
+    guideClip.pause();
+    guideClip = null;
+  }
+
+  function speakGuide(phase) {
+    stopGuideClip();
+    if (!phase.audio) {
+      speak(phase.cue.replace("—", "."), 0.84);
+      return;
+    }
+    const clip = new Audio(phase.audio);
+    guideClip = clip;
+    const started = clip.play();
+    if (started && started.catch) {
+      started.catch(() => speak(phase.cue.replace("—", "."), 0.84));
+    }
+  }
+
   const now = new Date();
   const word = pick(data.words, 0);
   const quote = pick(data.quotes, 3);
-  const facts = data.facts;
+  const daily = window.LUMEN_NEWS && window.LUMEN_NEWS.facts && window.LUMEN_NEWS.facts.length
+    ? window.LUMEN_NEWS.facts
+    : data.facts;
+  const facts = daily;
   const tease = pick(facts, 1);
   const move = pick(data.moves, 1);
   const still = pick(data.stills, 4);
@@ -289,6 +317,7 @@
     runId += 1;
     guiding = false;
     if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopGuideClip();
     stopPad();
     el["breath-toggle"].textContent = "Begin guided practice";
     el["breath-toggle"].setAttribute("aria-pressed", "false");
@@ -319,13 +348,14 @@
           runId += 1;
           guiding = false;
           if (window.speechSynthesis) window.speechSynthesis.cancel();
+          stopGuideClip();
           stopPad();
           el["breath-toggle"].textContent = "Begin again";
           el["breath-toggle"].setAttribute("aria-pressed", "false");
           el["breath-word"].textContent = "Done";
           el["breath-cue"].textContent = "You stayed with it. That is strength.";
           el["breath-count"].textContent = "Practice complete";
-          speak("You stayed with it. That is strength.", 0.86);
+          if (el["voice-on"].checked) speakGuide({ audio: "audio/guide/done.mp3", cue: "You stayed with it. That is strength." });
           return;
         }
       }
@@ -335,7 +365,7 @@
       el["breath-count"].textContent = `Round ${cycle + 1} of ${still.cycles}`;
       el["breath-ring"].style.transitionDuration = reduce ? "0s" : `${phase.seconds}s`;
       el["breath-ring"].style.transform = `scale(${phase.scale})`;
-      if (el["voice-on"].checked) speak(phase.cue.replace("—", "."), 0.84);
+      if (el["voice-on"].checked) speakGuide(phase);
       window.setTimeout(() => {
         if (id !== runId) return;
         step += 1;

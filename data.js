@@ -448,9 +448,9 @@ window.LUMEN_DATA = {
       note: "Sit or stand tall. Soften your jaw.",
       cycles: 6,
       pattern: [
-        { label: "Inhale", seconds: 4, scale: 1.34, cue: "Inhale — fill the ribs. Let the belly be soft." },
-        { label: "Hold", seconds: 2, scale: 1.34, cue: "Hold — easy stillness. No gripping." },
-        { label: "Exhale", seconds: 6, scale: 0.8, cue: "Exhale — long and unhurried, like setting something down." }
+        { label: "Inhale", seconds: 4, scale: 1.34, cue: "Inhale — fill the ribs. Let the belly be soft.", audio: "audio/guide/rising-1.mp3" },
+        { label: "Hold", seconds: 2, scale: 1.34, cue: "Hold — easy stillness. No gripping.", audio: "audio/guide/rising-2.mp3" },
+        { label: "Exhale", seconds: 6, scale: 0.8, cue: "Exhale — long and unhurried, like setting something down.", audio: "audio/guide/rising-3.mp3" }
       ]
     },
     {
@@ -459,10 +459,10 @@ window.LUMEN_DATA = {
       note: "Eyes open or closed. Words can be silent.",
       cycles: 1,
       pattern: [
-        { label: "You", seconds: 16, scale: 1.12, cue: "You — silently wish yourself well. May I be at ease. May I be strong. May I be glad." },
-        { label: "Loved", seconds: 16, scale: 1.2, cue: "Someone loved — bring one person to mind and wish them that same ease." },
-        { label: "Stranger", seconds: 16, scale: 1.16, cue: "A stranger — think of someone you barely know. Wish them a good day, with nothing owed back." },
-        { label: "Widen", seconds: 18, scale: 1.3, cue: "Widen — let the wish stretch down your street, then a little past it." }
+        { label: "You", seconds: 16, scale: 1.12, cue: "You — silently wish yourself well. May I be at ease. May I be strong. May I be glad.", audio: "audio/guide/wish-1.mp3" },
+        { label: "Loved", seconds: 16, scale: 1.2, cue: "Someone loved — bring one person to mind and wish them that same ease.", audio: "audio/guide/wish-2.mp3" },
+        { label: "Stranger", seconds: 16, scale: 1.16, cue: "A stranger — think of someone you barely know. Wish them a good day, with nothing owed back.", audio: "audio/guide/wish-3.mp3" },
+        { label: "Widen", seconds: 18, scale: 1.3, cue: "Widen — let the wish stretch down your street, then a little past it.", audio: "audio/guide/wish-4.mp3" }
       ]
     },
     {
@@ -471,12 +471,12 @@ window.LUMEN_DATA = {
       note: "Lying down is perfect. A chair is perfect too.",
       cycles: 1,
       pattern: [
-        { label: "Face", seconds: 12, scale: 1.08, cue: "Face — soften your forehead, your eyes, your jaw." },
-        { label: "Shoulders", seconds: 12, scale: 1.14, cue: "Shoulders — let them drop, as if the day just got lighter." },
-        { label: "Hands", seconds: 12, scale: 1.18, cue: "Hands — feel warmth in the palms. Uncurl the fingers." },
-        { label: "Ribs", seconds: 12, scale: 1.24, cue: "Ribs — notice the breath moving the ribs without your help." },
-        { label: "Hips", seconds: 12, scale: 1.2, cue: "Hips — let the chair or the floor hold you completely." },
-        { label: "Feet", seconds: 12, scale: 1.1, cue: "Feet — send the last of your attention all the way to your toes." }
+        { label: "Face", seconds: 12, scale: 1.08, cue: "Face — soften your forehead, your eyes, your jaw.", audio: "audio/guide/glow-1.mp3" },
+        { label: "Shoulders", seconds: 12, scale: 1.14, cue: "Shoulders — let them drop, as if the day just got lighter.", audio: "audio/guide/glow-2.mp3" },
+        { label: "Hands", seconds: 12, scale: 1.18, cue: "Hands — feel warmth in the palms. Uncurl the fingers.", audio: "audio/guide/glow-3.mp3" },
+        { label: "Ribs", seconds: 12, scale: 1.24, cue: "Ribs — notice the breath moving the ribs without your help.", audio: "audio/guide/glow-4.mp3" },
+        { label: "Hips", seconds: 12, scale: 1.2, cue: "Hips — let the chair or the floor hold you completely.", audio: "audio/guide/glow-5.mp3" },
+        { label: "Feet", seconds: 12, scale: 1.1, cue: "Feet — send the last of your attention all the way to your toes.", audio: "audio/guide/glow-6.mp3" }
       ]
     },
     {
@@ -485,10 +485,10 @@ window.LUMEN_DATA = {
       note: "Small counts. A taste. A text. A patch of sun.",
       cycles: 1,
       pattern: [
-        { label: "One", seconds: 18, scale: 1.1, cue: "One — name a good thing from today or yesterday. Keep it specific." },
-        { label: "Two", seconds: 18, scale: 1.18, cue: "Two — name another. Let yourself feel it for a moment, not just list it." },
-        { label: "Three", seconds: 18, scale: 1.26, cue: "Three — one more. If you are stuck, use comfort, courage, or a person." },
-        { label: "Keep", seconds: 12, scale: 1.16, cue: "Keep — choose the one you want to remember at dusk." }
+        { label: "One", seconds: 18, scale: 1.1, cue: "One — name a good thing from today or yesterday. Keep it specific.", audio: "audio/guide/three-1.mp3" },
+        { label: "Two", seconds: 18, scale: 1.18, cue: "Two — name another. Let yourself feel it for a moment, not just list it.", audio: "audio/guide/three-2.mp3" },
+        { label: "Three", seconds: 18, scale: 1.26, cue: "Three — one more. If you are stuck, use comfort, courage, or a person.", audio: "audio/guide/three-3.mp3" },
+        { label: "Keep", seconds: 12, scale: 1.16, cue: "Keep — choose the one you want to remember at dusk.", audio: "audio/guide/three-4.mp3" }
       ]
     },
     {
@@ -497,10 +497,10 @@ window.LUMEN_DATA = {
       note: "If a hold feels tight, shorten every side to three.",
       cycles: 5,
       pattern: [
-        { label: "Inhale", seconds: 4, scale: 1.34, cue: "Inhale — four smooth counts." },
-        { label: "Hold", seconds: 4, scale: 1.34, cue: "Hold — four counts, shoulders easy." },
-        { label: "Exhale", seconds: 4, scale: 0.8, cue: "Exhale — four counts, steady as the first side." },
-        { label: "Hold", seconds: 4, scale: 0.8, cue: "Hold — four counts of quiet before the next breath." }
+        { label: "Inhale", seconds: 4, scale: 1.34, cue: "Inhale — four smooth counts.", audio: "audio/guide/box-1.mp3" },
+        { label: "Hold", seconds: 4, scale: 1.34, cue: "Hold — four counts, shoulders easy.", audio: "audio/guide/box-2.mp3" },
+        { label: "Exhale", seconds: 4, scale: 0.8, cue: "Exhale — four counts, steady as the first side.", audio: "audio/guide/box-3.mp3" },
+        { label: "Hold", seconds: 4, scale: 0.8, cue: "Hold — four counts of quiet before the next breath.", audio: "audio/guide/box-4.mp3" }
       ]
     },
     {
@@ -509,8 +509,8 @@ window.LUMEN_DATA = {
       note: "Gold, amber, or whatever color feels kind.",
       cycles: 7,
       pattern: [
-        { label: "Inhale", seconds: 4, scale: 1.34, cue: "Inhale — draw a warm light into the center of your chest." },
-        { label: "Exhale", seconds: 6, scale: 0.8, cue: "Exhale — let it spill through your ribs, your hands, the room." }
+        { label: "Inhale", seconds: 4, scale: 1.34, cue: "Inhale — draw a warm light into the center of your chest.", audio: "audio/guide/light-1.mp3" },
+        { label: "Exhale", seconds: 6, scale: 0.8, cue: "Exhale — let it spill through your ribs, your hands, the room.", audio: "audio/guide/light-2.mp3" }
       ]
     },
     {
@@ -519,10 +519,10 @@ window.LUMEN_DATA = {
       note: "Nothing to fix. Only something to see.",
       cycles: 3,
       pattern: [
-        { label: "Notice", seconds: 12, scale: 1.06, cue: "Notice — what is here? A thought, a sound, a feeling. You do not have to solve it." },
-        { label: "Name", seconds: 10, scale: 1.12, cue: "Name — quietly call the weather: planning, worry, tired, bright." },
-        { label: "Breath", seconds: 12, scale: 1.24, cue: "Breath — feel one breath from its start to its end. That is the sky." },
-        { label: "Widen", seconds: 12, scale: 1.32, cue: "Widen — let attention get a little bigger than the thought." }
+        { label: "Notice", seconds: 12, scale: 1.06, cue: "Notice — what is here? A thought, a sound, a feeling. You do not have to solve it.", audio: "audio/guide/sky-1.mp3" },
+        { label: "Name", seconds: 10, scale: 1.12, cue: "Name — quietly call the weather: planning, worry, tired, bright.", audio: "audio/guide/sky-2.mp3" },
+        { label: "Breath", seconds: 12, scale: 1.24, cue: "Breath — feel one breath from its start to its end. That is the sky.", audio: "audio/guide/sky-3.mp3" },
+        { label: "Widen", seconds: 12, scale: 1.32, cue: "Widen — let attention get a little bigger than the thought.", audio: "audio/guide/sky-4.mp3" }
       ]
     }
   ],
